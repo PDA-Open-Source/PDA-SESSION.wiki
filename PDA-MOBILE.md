@@ -1,29 +1,47 @@
 ## Prerequisites
 * React Native
 * Git
-* Yarn
+* Yarn 
 * react-native-cli
-* Gradle
+* Gradle-5.1.1 (or newer)
+* cocoapods
+
 
 ## Installation
 
 A step by step process to set up PDA-MOBILE, Get the application from the git repository.
 ```
-https://github.com/Socion-PDA/PDA-MOBILE.git
+git clone https://github.com/PDA-Open-Source/PDA-MOBILE.git
+cd PDA-MOBILE
 ``` 
 Install all the packages required to run the application using yarn.
 ``` 	
 yarn install-all
 ``` 
+for IOS
+```
+cd ios
+pod install
+```
+## Initial Setup
+Modify PDA-MOBILE-master/src/util/AesUtil.js to update encryption values
+```
+let iv="F27D5C9927726BCEFE7510B1BDD3D137" //In case to change the value refer PDA-WEB wiki
+let salt="3FF2EC019C627B945225DEBAD71A01B6985FE84C95A70EB132882F88C0A59A55" //In case to change the value refer PDA-WEB wiki
+let passPhrase="the quick brown fox jumps over the lazy dog" //In case to change the value refer PDA-WEB wiki
+To run the package server using yarn
+```
+
 To run the package server using yarn
 ```
 yarn start
 ```
 ## Configuration
-
-Routing related configuration and service configuration are initialized in ``src/utils/httpClient/Url.js``
+Routing related configuration and Base URL configuration is initialized in ``src/utils/httpClient/Url.js``
 
 ## Run on Android 
+Open the emulator and run the project from the android studio.
+
 
 #### Participant
 
@@ -43,19 +61,29 @@ Routing related configuration and service configuration are initialized in ``src
 2. Invoke ```react-native run-ios``` command.
 
 ## Android - Generate Signed APK
+Update the gradle.properties in the android folder
+```
+MYAPP_RELEASE_STORE_FILE= 
+MYAPP_RELEASE_KEY_ALIAS= 
+MYAPP_RELEASE_STORE_PASSWORD= 
+MYAPP_RELEASE_KEY_PASSWORD=
+
+```
+Refer the link for more information to create keys [link1](https://coderwall.com/p/r09hoq/android-generate-release-debug-keystores) [link2](https://developer.android.com/studio/publish/app-signing#generate-key)
 
 ## Participant
 
-Invoke ```yarn apk-participant``` command
+Invoke ```yarn android:participant:release``` command
 
 ## Trainer
 
-Invoke ```yarn apk-trainer``` command
+Invoke ```yarn android:trainer:release``` command
 
 ## IOS - build
 
-1. Run this on terminal from root folder "bash ./GenerateIosBuild"
-2. Open xCode
-3. From AppDelegate.m replace "jsCodeLocation = [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index" fallbackResource:nil];" line to "jsCodeLocation = [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"js bundle"];"
-4. Change schema into Generic IOS Device
-5. Click Product -> Archive
+open project in Xcode and then open PDA-MOBILE.xcworkspace and build project using ```cmd+b```
+
+Select a scheme to build a trainer or a participant Application.
+
+ 
+
